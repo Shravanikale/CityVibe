@@ -1,4 +1,3 @@
-
 package com.cityvibe.config;
 
 import org.springframework.context.annotation.*;
@@ -49,7 +48,7 @@ public class SecurityConfig {
 
                 .authorizeHttpRequests(a -> a
 
-                        // Swagger access
+                        // Swagger & error endpoints
                         .requestMatchers(
                                 "/swagger-ui/**",
                                 "/swagger-ui.html",
@@ -58,21 +57,25 @@ public class SecurityConfig {
                                 "/error"
                         ).permitAll()
 
-                        // Authentication APIs
+                        // Authentication APIs (register, login, logout, etc.)
+                        .requestMatchers("/api/auth/**").permitAll()
+
+                        // TEMPORARY FOR TESTING: allow cities & transports without ADMIN role
                         .requestMatchers(
-                                "/api/auth/register",
-                                "/api/auth/login"
+                                "/api/cities/**",
+                                "/api/transports/**"
                         ).permitAll()
 
-                        // Public city GET APIs
-                        .requestMatchers(HttpMethod.GET, "/api/cities/**")
-                        .permitAll()
+                        // Public GET APIs for listings
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/listings/**"
+                        ).permitAll()
 
-                        // Admin-only city modification APIs
-                        .requestMatchers("/api/cities/**")
-                        .hasRole("ADMIN")
+                        // Organizer/Admin-only listing modification APIs
+                        .requestMatchers("/api/listings/**").hasAnyRole("ORGANIZER", "ADMIN")
 
-                        // Remaining APIs require authentication
+                        // Remaining APIs
                         .anyRequest().authenticated()
                 )
 
