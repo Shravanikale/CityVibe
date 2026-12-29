@@ -10,7 +10,6 @@ import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("/api/cities")
-@CrossOrigin(origins = "http://localhost:5173") // React (Vite)
 @RequiredArgsConstructor
 public class CityController {
     private final CityService service;

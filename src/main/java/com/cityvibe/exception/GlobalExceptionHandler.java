@@ -27,4 +27,9 @@ public class GlobalExceptionHandler {
         return e.getBindingResult().getFieldErrors().stream().collect(Collectors.toMap(
                 f -> f.getField(), f -> f.getDefaultMessage(), (a, b) -> a));
     }
+    @ExceptionHandler(org.springframework.security.core.AuthenticationException.class)
+    @ResponseStatus(HttpStatus.UNAUTHORIZED)
+    public Map<String, String> badLogin() {
+        return Map.of("message", "Invalid email or password");
+    }
 }
